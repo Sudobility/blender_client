@@ -4,13 +4,10 @@
   "workspaces": {
     "": {
       "name": "@sudobility/blender_client",
-      "dependencies": {
-        "@sudobility/blender_types": "^0.1.0",
-        "@sudobility/gltf_types": "^0.1.0",
-        "zod": "~4.6.5",
-      },
       "devDependencies": {
         "@eslint/js": "~9.39.5",
+        "@sudobility/blender_types": "^0.1.1",
+        "@sudobility/gltf_types": "^0.3.2",
         "@typescript-eslint/eslint-plugin": "~8.72.0",
         "@typescript-eslint/parser": "~8.72.0",
         "eslint": "~9.39.5",
@@ -21,6 +18,12 @@
         "typescript": "~5.9.3",
         "vite": "~7.3.7",
         "vitest": "~4.1.12",
+        "zod": "~4.6.5",
+      },
+      "peerDependencies": {
+        "@sudobility/blender_types": "^0.1.1",
+        "@sudobility/gltf_types": "^0.3.2",
+        "zod": "~4.6.5",
       },
     },
   },
@@ -203,9 +206,9 @@
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
-    "@sudobility/blender_types": ["@sudobility/blender_types@0.1.0", "https://npm.pkg.github.com/download/@sudobility/blender_types/0.1.0/b4cb3ccc80410596de5a92c55ac0e2665c61300b", { "dependencies": { "@sudobility/gltf_types": "^0.1.0", "zod": "~4.6.5" } }, "sha512-xulTQgWEMU0hZUm/YTY0arFjykrATDj1fHkqO1JO70Wc1xAys65oPimKLFJKzc1U4884lPmsIqA0FStL8rCHeA=="],
+    "@sudobility/blender_types": ["@sudobility/blender_types@0.1.1", "https://npm.pkg.github.com/download/@sudobility/blender_types/0.1.1/307c75d273f0cc90943990292dce4d88cc259015", { "peerDependencies": { "@sudobility/gltf_types": "^0.3.2", "zod": "~4.6.5" } }, "sha512-cG7IadD5yp2bE7xNraM35Bn6UtMx1WArLv+qI5ZHQ2uo25wtDmx3EQAdQVfVSBKvjWoBtAfYfyVSdl0ButQRLA=="],
 
-    "@sudobility/gltf_types": ["@sudobility/gltf_types@0.1.0", "https://npm.pkg.github.com/download/@sudobility/gltf_types/0.1.0/6685edeaa2559faa239ec4ca0ae0427864ae1526", { "dependencies": { "zod": "~4.6.5" } }, "sha512-KaU+IggyAdsiv6Fbic404J2eqtGz00HeN2VPAdv1PI5CNlfi0ZeSZ6b2WJ7icPzbCG56GHS9qLkzoyYUQbHSNA=="],
+    "@sudobility/gltf_types": ["@sudobility/gltf_types@0.3.2", "https://npm.pkg.github.com/download/@sudobility/gltf_types/0.3.2/59bf340a728e3ecd27834c07839cc6e7eff19633", { "peerDependencies": { "zod": "~4.6.5" } }, "sha512-UjRF+xIRF57Kr6pvOmPJJt05jd+zKbQLbNzSE3C824t2CiAaxjK2t5TkNEwsKfve8oJr7P47TBqLlFl+6SoYhA=="],
 
     "@types/chai": ["@types/chai@5.2.3", "", { "dependencies": { "@types/deep-eql": "*", "assertion-error": "^2.0.1" } }, "sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA=="],
 

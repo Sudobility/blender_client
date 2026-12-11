@@ -47,36 +47,60 @@ export class BlenderApiClient {
   constructor(opts: BlenderApiClientOptions) {
     this.baseUrl = opts.baseUrl.replace(/\/$/, '');
     this.getToken = opts.getToken;
-    this.fetchImpl = opts.fetch ?? fetch;
+    this.fetchImpl = opts.fetch ?? ((input, init) => fetch(input, init));
   }
 
+  async sessionToken(): Promise<string> {
+    return (await this.getToken?.()) ?? '';
+  }
+  private async response(path: string, init?: RequestInit): Promise<Response> {
+    const token = await this.sessionToken();
+    const headers = new Headers(init?.headers);
+    if (typeof init?.body === 'string')
+      headers.set('content-type', 'application/json');
+    if (token) headers.set('authorization', 'Bearer ' + token);
+    const res = await this.fetchImpl(this.baseUrl + path, { ...init, headers });
+    if (!res.ok) {
+      const error = ApiErrorSchema.safeParse(
+        await res.json().catch(() => null)
+      );
+      throw new BlenderApiError(
+        error.success
+          ? error.data
+          : { code: 'INTERNAL', message: res.statusText, status: res.status }
+      );
+    }
+    return res;
+  }
   private async request<T>(
     path: string,
     schema: z.ZodType<T>,
     init?: RequestInit
   ): Promise<T> {
-    const token = this.getToken ? await this.getToken() : null;
-    const headers = new Headers(init?.headers);
-    headers.set('accept', 'application/json');
-    if (init?.body) headers.set('content-type', 'application/json');
-    if (token) headers.set('authorization', `Bearer ${token}`);
-
-    const res = await this.fetchImpl(`${this.baseUrl}${path}`, {
-      ...init,
-      headers,
+    const res = await this.response(path, init);
+    return schema.parse(await res.json());
+  }
+  importWorld(file: File, name?: string): Promise<ImportBlendResponse> {
+    const data = new FormData();
+    data.set('file', file);
+    if (name) data.set('name', name);
+    return this.request('/scenes/import', ImportBlendResponseSchema, {
+      method: 'POST',
+      body: data,
     });
-    const text = await res.text();
-    const json: unknown = text ? JSON.parse(text) : undefined;
-
-    if (!res.ok) {
-      const parsed = ApiErrorSchema.safeParse(json);
-      throw new BlenderApiError(
-        parsed.success
-          ? parsed.data
-          : { code: 'INTERNAL', message: res.statusText, status: res.status }
-      );
-    }
-    return schema.parse(json);
+  }
+  async downloadBlend(
+    sceneId: string,
+    revision: number,
+    clip: number,
+    camera?: string
+  ): Promise<Blob> {
+    const result = await this.request(
+      `/scenes/${sceneId}/export`,
+      ExportResponseSchema,
+      { method: 'POST', body: JSON.stringify({ revision, clip, camera }) }
+    );
+    return (await this.response(`/jobs/${result.jobId}/file`)).blob();
   }
 
   listScenes(): Promise<SceneSummary[]> {

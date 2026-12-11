@@ -5,7 +5,8 @@ Framework-agnostic REST + WebSocket transport for the Blender web viewer/editor 
 owns sequencing/undo/sync. Part of the design in the `blender_plans` repo.
 
 ## Stack
-- TypeScript (strict), ESM. Deps: `@sudobility/blender_types`, `@sudobility/gltf_types`, `zod`.
+- TypeScript (strict), ESM.
+- Runtime peers include `@sudobility/blender_types`, `@sudobility/gltf_types`, `zod`.
 - `lib` includes DOM (browser transport: fetch/WebSocket). `types: []` — no node types; the
   auth token and `fetch`/socket are injected so this stays env-agnostic.
 - Build `vite build && tsc -p tsconfig.build.json`; vitest; eslint/prettier.
